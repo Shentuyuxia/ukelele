@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <style>
 html{color-scheme:light}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}*{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: one centred instrument panel per tab — tabs on top, gauge/diagrams in a white panel, a wooden headstock for the strings. */
@@ -25,6 +25,10 @@ html{color-scheme:light}:root{padding-top:env(safe-area-inset-top,0px);padding-b
   --display:"Bricolage Grotesque","Noto Sans SC",system-ui,sans-serif;
   --body:"Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+:root[lang="zh-TW"]{
+  --display:"Bricolage Grotesque","Noto Sans TC",system-ui,sans-serif;
+  --body:"Noto Sans TC",system-ui,-apple-system,"PingFang TC",sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0f1c19; --panel:#172925; --ink:#e7f1ec; --muted:#93aaa2; --line:#2a403a; --soft:#1f342f;
@@ -177,7 +181,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
       <span class="sub" id="tuningName"></span>
     </div>
     <div class="lang" role="group" aria-label="Language">
-      <button type="button" id="lang-zh" data-lang="zh">中文</button>
+      <button type="button" id="lang-zh" data-lang="zh">简体</button>
+      <button type="button" id="lang-tw" data-lang="tw">繁體</button>
       <button type="button" id="lang-en" data-lang="en">EN</button>
     </div>
   </header>
@@ -369,87 +374,87 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   //  Texts — 中文 / English
   // =====================================================================
   const TX = {
-    appTitle:{zh:"尤克里里练习", en:"Ukulele Practice"},
-    tabTune:{zh:"调音", en:"Tune"}, tabLib:{zh:"和弦", en:"Chords"}, tabPrac:{zh:"换和弦", en:"Switch"}, tabQuiz:{zh:"听辨", en:"Ear"},
-    loop:{zh:"循环播放", en:"Repeat tone"},
-    micOn:{zh:"🎤 打开麦克风", en:"🎤 Start microphone"}, micOff:{zh:"⏹ 关闭麦克风", en:"⏹ Stop microphone"},
-    micFail:{zh:"没能打开麦克风。请在浏览器的网站设置里允许本页使用麦克风，然后再点一次按钮。也可以先点弦钮听标准音，凭耳朵调。",
+    appTitle:{zh:"尤克里里练习", tw:"尤克里里練習", en:"Ukulele Practice"},
+    tabTune:{zh:"调音", tw:"調音", en:"Tune"}, tabLib:{zh:"和弦", tw:"和弦", en:"Chords"}, tabPrac:{zh:"换和弦", tw:"換和弦", en:"Switch"}, tabQuiz:{zh:"听辨", tw:"聽辨", en:"Ear"},
+    loop:{zh:"循环播放", tw:"循環播放", en:"Repeat tone"},
+    micOn:{zh:"🎤 打开麦克风", tw:"🎤 開啟麥克風", en:"🎤 Start microphone"}, micOff:{zh:"⏹ 关闭麦克风", tw:"⏹ 關閉麥克風", en:"⏹ Stop microphone"},
+    micFail:{zh:"没能打开麦克风。请在浏览器的网站设置里允许本页使用麦克风，然后再点一次按钮。也可以先点弦钮听标准音，凭耳朵调。", tw:"沒能開啟麥克風。請在瀏覽器的網站設定裡允許本頁使用麥克風，然後再點一次按鈕。也可以先點弦鈕聽標準音，憑耳朵調。",
              en:"Couldn't start the microphone. Allow microphone access for this page in your browser's site settings, then tap the button again. You can also tap a peg and tune by ear."},
-    tuneIdle:{zh:"点下面的弦钮听标准音，或打开麦克风自动检测", en:"Tap a peg below to hear its note, or start the microphone"},
-    pluckOne:{zh:"拨一根空弦…", en:"Pluck one open string…"},
-    micStopped:{zh:"麦克风已关闭", en:"Microphone off"},
-    str:{zh:"{n} 弦", en:"String {n}"},
-    playing:{zh:"正在播放 {s}，拨你的弦对比", en:"Playing {s} — pluck yours and compare"},
-    far:{zh:"离 {s} 还很远，先大致拧到附近", en:"Far from {s} — turn the peg until you're close"},
-    inTune:{zh:"{s} 已调准 ✓", en:"{s} is in tune ✓"},
-    low:{zh:"{s} 偏低 {c} 音分 · 拧紧一点", en:"{s} is {c} cents flat · tighten a little"},
-    high:{zh:"{s} 偏高 {c} 音分 · 放松一点", en:"{s} is {c} cents sharp · loosen a little"},
-    cents:{zh:"音分", en:"cents"},
-    tuneTip1:{zh:"弦的顺序：拿琴时从上到下，离脸最近的那根是 4 弦。", en:"String order: holding the uke, the string closest to your face is string 4."},
-    tuneTip2:{zh:"指针偏左是偏低，要拧紧；偏右是偏高，要放松。落在绿色区域（±5 音分）就准了。", en:"Needle left = flat, tighten. Needle right = sharp, loosen. The green zone (±5 cents) is in tune."},
-    tuneTip3:{zh:"新弦会持续拉伸，头几天要多调几次。", en:"New strings keep stretching, so retune often for the first few days."},
-    tuning_std:{zh:"标准调弦 · G C E A", en:"Standard · G C E A"}, tuning_lowg:{zh:"低音 G · G C E A", en:"Low G · G C E A"},
-    tuning_d:{zh:"D 调弦 · A D F♯ B", en:"D tuning · A D F♯ B"}, tuning_bari:{zh:"上低音 · D G B E", en:"Baritone · D G B E"},
-    chip_std:{zh:"标准 GCEA", en:"Standard"}, chip_lowg:{zh:"Low G", en:"Low G"}, chip_d:{zh:"D 调", en:"D tuning"}, chip_bari:{zh:"Baritone", en:"Baritone"},
+    tuneIdle:{zh:"点下面的弦钮听标准音，或打开麦克风自动检测", tw:"點下面的弦鈕聽標準音，或開啟麥克風自動偵測", en:"Tap a peg below to hear its note, or start the microphone"},
+    pluckOne:{zh:"拨一根空弦…", tw:"撥一根空弦…", en:"Pluck one open string…"},
+    micStopped:{zh:"麦克风已关闭", tw:"麥克風已關閉", en:"Microphone off"},
+    str:{zh:"{n} 弦", tw:"{n} 弦", en:"String {n}"},
+    playing:{zh:"正在播放 {s}，拨你的弦对比", tw:"正在播放 {s}，撥你的弦對比", en:"Playing {s} — pluck yours and compare"},
+    far:{zh:"离 {s} 还很远，先大致拧到附近", tw:"離 {s} 還很遠，先大致擰到附近", en:"Far from {s} — turn the peg until you're close"},
+    inTune:{zh:"{s} 已调准 ✓", tw:"{s} 已調準 ✓", en:"{s} is in tune ✓"},
+    low:{zh:"{s} 偏低 {c} 音分 · 拧紧一点", tw:"{s} 偏低 {c} 音分 · 擰緊一點", en:"{s} is {c} cents flat · tighten a little"},
+    high:{zh:"{s} 偏高 {c} 音分 · 放松一点", tw:"{s} 偏高 {c} 音分 · 放鬆一點", en:"{s} is {c} cents sharp · loosen a little"},
+    cents:{zh:"音分", tw:"音分", en:"cents"},
+    tuneTip1:{zh:"弦的顺序：拿琴时从上到下，离脸最近的那根是 4 弦。", tw:"弦的順序：拿琴時從上到下，離臉最近的那根是 4 弦。", en:"String order: holding the uke, the string closest to your face is string 4."},
+    tuneTip2:{zh:"指针偏左是偏低，要拧紧；偏右是偏高，要放松。落在绿色区域（±5 音分）就准了。", tw:"指針偏左是偏低，要擰緊；偏右是偏高，要放鬆。落在綠色區域（±5 音分）就準了。", en:"Needle left = flat, tighten. Needle right = sharp, loosen. The green zone (±5 cents) is in tune."},
+    tuneTip3:{zh:"新弦会持续拉伸，头几天要多调几次。", tw:"新弦會持續拉伸，頭幾天要多調幾次。", en:"New strings keep stretching, so retune often for the first few days."},
+    tuning_std:{zh:"标准调弦 · G C E A", tw:"標準調弦 · G C E A", en:"Standard · G C E A"}, tuning_lowg:{zh:"低音 G · G C E A", tw:"低音 G · G C E A", en:"Low G · G C E A"},
+    tuning_d:{zh:"D 调弦 · A D F♯ B", tw:"D 調弦 · A D F♯ B", en:"D tuning · A D F♯ B"}, tuning_bari:{zh:"上低音 · D G B E", tw:"上低音 · D G B E", en:"Baritone · D G B E"},
+    chip_std:{zh:"标准 GCEA", tw:"標準 GCEA", en:"Standard"}, chip_lowg:{zh:"Low G", tw:"Low G", en:"Low G"}, chip_d:{zh:"D 调", tw:"D 調", en:"D tuning"}, chip_bari:{zh:"Baritone", tw:"Baritone", en:"Baritone"},
 
-    lessonTitle:{zh:"🎓 和弦入门：大三、小三、七和弦是什么？", en:"🎓 Chord basics: major, minor, 7th"},
-    lessonIntro:{zh:"和弦（chord）就是几个音同时响。尤克里里上，左手按住一个手型，右手扫过四根弦，这四个音合在一起就是一个和弦。",
+    lessonTitle:{zh:"🎓 和弦入门：大三、小三、七和弦是什么？", tw:"🎓 和弦入門：大三、小三、七和弦是什麼？", en:"🎓 Chord basics: major, minor, 7th"},
+    lessonIntro:{zh:"和弦（chord）就是几个音同时响。尤克里里上，左手按住一个手型，右手扫过四根弦，这四个音合在一起就是一个和弦。", tw:"和弦（chord）就是幾個音同時響。尤克里里上，左手按住一個手型，右手掃過四根弦，這四個音合在一起就是一個和弦。",
                  en:"A chord is a few notes sounding together. On the ukulele you hold a shape with your left hand and strum all four strings — together they make a chord."},
-    lessonRoot:{zh:"和弦名字里的字母叫根音（root），可以理解成这个和弦的“家”。C 和弦就是以 C 为家的和弦。字母后面跟的东西，决定这个和弦是什么“颜色”。",
+    lessonRoot:{zh:"和弦名字里的字母叫根音（root），可以理解成这个和弦的“家”。C 和弦就是以 C 为家的和弦。字母后面跟的东西，决定这个和弦是什么“颜色”。", tw:"和弦名字裡的字母叫根音（root），可以理解成這個和弦的「家」。C 和弦就是以 C 為家的和弦。字母後面跟的東西，決定這個和弦是什麼「顏色」。",
                 en:"The letter in a chord's name is its root, the chord's \"home\" note. A C chord is built on C. What comes after the letter tells you the chord's colour."},
-    majorName:{zh:"大三和弦 · Major", en:"Major chord"}, majorFeel:{zh:"明亮、开心", en:"bright, happy"},
-    majorText:{zh:"名字只有一个字母，比如 C、F、G。由三个音组成：根音、中间音、上面的音。大部分流行歌开头和结尾都是大三和弦。",
+    majorName:{zh:"大三和弦 · Major", tw:"大三和弦 · Major", en:"Major chord"}, majorFeel:{zh:"明亮、开心", tw:"明亮、開心", en:"bright, happy"},
+    majorText:{zh:"名字只有一个字母，比如 C、F、G。由三个音组成：根音、中间音、上面的音。大部分流行歌开头和结尾都是大三和弦。", tw:"名字只有一個字母，比如 C、F、G。由三個音組成：根音、中間音、上面的音。大部分流行歌開頭和結尾都是大三和弦。",
                en:"Just a letter, like C, F or G. Three notes: the root, a middle note, and a top note. Most pop songs start and end on a major chord."},
-    minorName:{zh:"小三和弦 · Minor", en:"Minor chord"}, minorFeel:{zh:"偏暗、忧伤", en:"darker, sad"},
-    minorText:{zh:"字母后面加小写 m，比如 Am、Dm、Em，m 就是 minor。它和大三和弦只差一个音：把中间那个音降低半音（比如 E 变成 E♭），整个和弦就从明亮变成忧伤。点“C 和 Cm 对比”听听看。",
+    minorName:{zh:"小三和弦 · Minor", tw:"小三和弦 · Minor", en:"Minor chord"}, minorFeel:{zh:"偏暗、忧伤", tw:"偏暗、憂傷", en:"darker, sad"},
+    minorText:{zh:"字母后面加小写 m，比如 Am、Dm、Em，m 就是 minor。它和大三和弦只差一个音：把中间那个音降低半音（比如 E 变成 E♭），整个和弦就从明亮变成忧伤。点“C 和 Cm 对比”听听看。", tw:"字母後面加小寫 m，比如 Am、Dm、Em，m 就是 minor。它和大三和弦只差一個音：把中間那個音降低半音（比如 E 變成 E♭），整個和弦就從明亮變成憂傷。點「C 和 Cm 對比」聽聽看。",
                en:"A letter plus a lower-case m, like Am, Dm, Em. It differs from the major chord by one note: the middle note drops a half step (E becomes E♭), and the chord turns from bright to sad. Tap \"C vs Cm\" to hear it."},
-    seventhName:{zh:"七和弦 · Seventh (7th)", en:"Seventh chord (7th)"}, seventhFeel:{zh:"没说完、想往下走", en:"unfinished, wants to move on"},
-    seventhText:{zh:"字母后面加 7，比如 G7、C7。在大三和弦上再加一个音，听起来像一句话还没说完，特别想接到下一个和弦。最经典的是 G7 → C：先听 G → C，再听 G7 → C，后者“回家”的感觉更强。",
+    seventhName:{zh:"七和弦 · Seventh (7th)", tw:"七和弦 · Seventh (7th)", en:"Seventh chord (7th)"}, seventhFeel:{zh:"没说完、想往下走", tw:"沒說完、想往下走", en:"unfinished, wants to move on"},
+    seventhText:{zh:"字母后面加 7，比如 G7、C7。在大三和弦上再加一个音，听起来像一句话还没说完，特别想接到下一个和弦。最经典的是 G7 → C：先听 G → C，再听 G7 → C，后者“回家”的感觉更强。", tw:"字母後面加 7，比如 G7、C7。在大三和弦上再加一個音，聽起來像一句話還沒說完，特別想接到下一個和弦。最經典的是 G7 → C：先聽 G → C，再聽 G7 → C，後者「回家」的感覺更強。",
                  en:"A letter plus 7, like G7 or C7. It adds a fourth note to a major chord, so it sounds unfinished and wants to move to the next chord. The classic move is G7 → C: compare G → C with G7 → C and notice the stronger pull home."},
-    playC:{zh:"▶ C", en:"▶ C"}, playF:{zh:"▶ F", en:"▶ F"}, playG:{zh:"▶ G", en:"▶ G"},
-    playCvsCm:{zh:"▶ C 和 Cm 对比", en:"▶ C vs Cm"}, playAm:{zh:"▶ Am", en:"▶ Am"}, playAvsAm:{zh:"▶ A 和 Am 对比", en:"▶ A vs Am"},
-    playGC:{zh:"▶ G → C", en:"▶ G → C"}, playG7C:{zh:"▶ G7 → C", en:"▶ G7 → C"},
-    readName:{zh:"怎么读和弦名", en:"Reading chord names"},
-    keyC:{zh:"C 大三和弦（C major），只写字母 = 大三", en:"C major: a letter alone means major"},
-    keyAm:{zh:"A 小三和弦（A minor），m = 小三", en:"A minor: m means minor"},
-    keyG7:{zh:"G 七和弦（G seven），7 = 七和弦", en:"G seven: 7 means seventh chord"},
-    keyBb:{zh:"降 B 大三（B flat），♭ = 降半音", en:"B flat major: ♭ means a half step lower"},
-    keySharp:{zh:"升 F（F sharp），♯ = 升半音", en:"F sharp: ♯ means a half step higher"},
-    libHelp:{zh:"点和弦卡片听声音。图上从左到右是 4 弦 G、3 弦 C、2 弦 E、1 弦 A；圆点里的数字是手指：1 食指，2 中指，3 无名指，4 小指；空心圈是空弦。卡片下面是这个和弦包含的音。",
+    playC:{zh:"▶ C", tw:"▶ C", en:"▶ C"}, playF:{zh:"▶ F", tw:"▶ F", en:"▶ F"}, playG:{zh:"▶ G", tw:"▶ G", en:"▶ G"},
+    playCvsCm:{zh:"▶ C 和 Cm 对比", tw:"▶ C 和 Cm 對比", en:"▶ C vs Cm"}, playAm:{zh:"▶ Am", tw:"▶ Am", en:"▶ Am"}, playAvsAm:{zh:"▶ A 和 Am 对比", tw:"▶ A 和 Am 對比", en:"▶ A vs Am"},
+    playGC:{zh:"▶ G → C", tw:"▶ G → C", en:"▶ G → C"}, playG7C:{zh:"▶ G7 → C", tw:"▶ G7 → C", en:"▶ G7 → C"},
+    readName:{zh:"怎么读和弦名", tw:"怎麼讀和弦名", en:"Reading chord names"},
+    keyC:{zh:"C 大三和弦（C major），只写字母 = 大三", tw:"C 大三和弦（C major），只寫字母 = 大三", en:"C major: a letter alone means major"},
+    keyAm:{zh:"A 小三和弦（A minor），m = 小三", tw:"A 小三和弦（A minor），m = 小三", en:"A minor: m means minor"},
+    keyG7:{zh:"G 七和弦（G seven），7 = 七和弦", tw:"G 七和弦（G seven），7 = 七和弦", en:"G seven: 7 means seventh chord"},
+    keyBb:{zh:"降 B 大三（B flat），♭ = 降半音", tw:"降 B 大三（B flat），♭ = 降半音", en:"B flat major: ♭ means a half step lower"},
+    keySharp:{zh:"升 F（F sharp），♯ = 升半音", tw:"升 F（F sharp），♯ = 升半音", en:"F sharp: ♯ means a half step higher"},
+    libHelp:{zh:"点和弦卡片听声音。图上从左到右是 4 弦 G、3 弦 C、2 弦 E、1 弦 A；圆点里的数字是手指：1 食指，2 中指，3 无名指，4 小指；空心圈是空弦。卡片下面是这个和弦包含的音。", tw:"點和弦卡片聽聲音。圖上從左到右是 4 弦 G、3 弦 C、2 弦 E、1 弦 A；圓點裡的數字是手指：1 食指，2 中指，3 無名指，4 小指；空心圈是空弦。卡片下面是這個和弦包含的音。",
              en:"Tap a card to hear it. Left to right: string 4 (G), 3 (C), 2 (E), 1 (A). Numbers are fingers: 1 index, 2 middle, 3 ring, 4 pinky; an open circle means play the string open. The small text lists the chord's notes."},
-    grp_major:{zh:"大三和弦 · Major", en:"Major"}, grp_minor:{zh:"小三和弦 · Minor", en:"Minor"}, grp_seventh:{zh:"七和弦 · 7th", en:"Seventh (7th)"},
-    grpd_major:{zh:"明亮", en:"bright"}, grpd_minor:{zh:"偏暗", en:"darker"}, grpd_seventh:{zh:"想往下走", en:"wants to move on"},
-    altTuning:{zh:"这些指法按标准 G C E A 调弦写。你现在选的是 {t}，同样的手型弹出来是别的和弦；这里的声音按标准调弦播放。",
+    grp_major:{zh:"大三和弦 · Major", tw:"大三和弦 · Major", en:"Major"}, grp_minor:{zh:"小三和弦 · Minor", tw:"小三和弦 · Minor", en:"Minor"}, grp_seventh:{zh:"七和弦 · 7th", tw:"七和弦 · 7th", en:"Seventh (7th)"},
+    grpd_major:{zh:"明亮", tw:"明亮", en:"bright"}, grpd_minor:{zh:"偏暗", tw:"偏暗", en:"darker"}, grpd_seventh:{zh:"想往下走", tw:"想往下走", en:"wants to move on"},
+    altTuning:{zh:"这些指法按标准 G C E A 调弦写。你现在选的是 {t}，同样的手型弹出来是别的和弦；这里的声音按标准调弦播放。", tw:"這些指法按標準 G C E A 調弦寫。你現在選的是 {t}，同樣的手型彈出來是別的和弦；這裡的聲音按標準調弦播放。",
                en:"These shapes are for standard G C E A. You've selected {t}, where the same shapes give different chords; sounds here use standard tuning."},
 
-    pickProg:{zh:"选一个进行", en:"Pick a progression"}, pickOwn:{zh:"或者自己选和弦", en:"Or choose your own chords"},
-    next:{zh:"下一个", en:"Next"}, stChanges:{zh:"换了几次", en:"Changes"}, stTime:{zh:"练习时间", en:"Time"}, stBest:{zh:"最快速度", en:"Best tempo"},
-    speed:{zh:"速度 BPM", en:"Tempo BPM"}, perChord:{zh:"每个和弦", en:"Per chord"}, beatsN:{zh:"{n} 拍", en:"{n} beats"},
-    orderLab:{zh:"顺序", en:"Order"}, orderSeq:{zh:"按顺序", en:"In order"}, orderRand:{zh:"随机", en:"Random"},
-    start:{zh:"▶ 开始", en:"▶ Start"}, stop:{zh:"⏹ 停止", en:"⏹ Stop"},
-    demoOn:{zh:"示范扫弦：开", en:"Demo strum: on"}, demoOff:{zh:"示范扫弦：关", en:"Demo strum: off"},
-    preset_starter:{zh:"入门：C–Am", en:"Starter: C–Am"}, preset_blues:{zh:"布鲁斯 A7–D7–E7", en:"Blues A7–D7–E7"},
-    pracTip1:{zh:"先慢后快。能连续 1 分钟不卡顿，再提高 10 BPM。", en:"Start slow. When you can go a full minute without stopping, add 10 BPM."},
-    pracTip2:{zh:"换和弦时，能不抬的手指就不抬。比如 C→Am，可以想象手指“滑过去”。", en:"Keep fingers that don't need to move. Going C→Am, think of sliding rather than lifting."},
-    pracTip3:{zh:"“最快速度”会记下你完整练满 1 分钟的最高 BPM。", en:"\"Best tempo\" records the highest BPM you played for a full minute."},
+    pickProg:{zh:"选一个进行", tw:"選一個進行", en:"Pick a progression"}, pickOwn:{zh:"或者自己选和弦", tw:"或者自己選和弦", en:"Or choose your own chords"},
+    next:{zh:"下一个", tw:"下一個", en:"Next"}, stChanges:{zh:"换了几次", tw:"換了幾次", en:"Changes"}, stTime:{zh:"练习时间", tw:"練習時間", en:"Time"}, stBest:{zh:"最快速度", tw:"最快速度", en:"Best tempo"},
+    speed:{zh:"速度 BPM", tw:"速度 BPM", en:"Tempo BPM"}, perChord:{zh:"每个和弦", tw:"每個和弦", en:"Per chord"}, beatsN:{zh:"{n} 拍", tw:"{n} 拍", en:"{n} beats"},
+    orderLab:{zh:"顺序", tw:"順序", en:"Order"}, orderSeq:{zh:"按顺序", tw:"按順序", en:"In order"}, orderRand:{zh:"随机", tw:"隨機", en:"Random"},
+    start:{zh:"▶ 开始", tw:"▶ 開始", en:"▶ Start"}, stop:{zh:"⏹ 停止", tw:"⏹ 停止", en:"⏹ Stop"},
+    demoOn:{zh:"示范扫弦：开", tw:"示範掃弦：開", en:"Demo strum: on"}, demoOff:{zh:"示范扫弦：关", tw:"示範掃弦：關", en:"Demo strum: off"},
+    preset_starter:{zh:"入门：C–Am", tw:"入門：C–Am", en:"Starter: C–Am"}, preset_blues:{zh:"布鲁斯 A7–D7–E7", tw:"布魯斯 A7–D7–E7", en:"Blues A7–D7–E7"},
+    pracTip1:{zh:"先慢后快。能连续 1 分钟不卡顿，再提高 10 BPM。", tw:"先慢後快。能連續 1 分鐘不卡頓，再提高 10 BPM。", en:"Start slow. When you can go a full minute without stopping, add 10 BPM."},
+    pracTip2:{zh:"换和弦时，能不抬的手指就不抬。比如 C→Am，可以想象手指“滑过去”。", tw:"換和弦時，能不抬的手指就不抬。比如 C→Am，可以想像手指「滑過去」。", en:"Keep fingers that don't need to move. Going C→Am, think of sliding rather than lifting."},
+    pracTip3:{zh:"“最快速度”会记下你完整练满 1 分钟的最高 BPM。", tw:"「最快速度」會記下你完整練滿 1 分鐘的最高 BPM。", en:"\"Best tempo\" records the highest BPM you played for a full minute."},
 
-    level:{zh:"难度", en:"Level"},
-    lvl_l1:{zh:"入门 · C F G Am", en:"Starter · C F G Am"}, lvl_l2:{zh:"大三 vs 小三", en:"Major vs minor"},
-    lvl_l3:{zh:"加七和弦", en:"Add 7th chords"}, lvl_l4:{zh:"全部", en:"All chords"},
-    listenBtn:{zh:"▶ 听", en:"▶ Listen"},
-    quizIdle:{zh:"点橙色按钮听一个和弦，然后选出它", en:"Tap the orange button to hear a chord, then pick it"},
-    quizAsk:{zh:"是哪个和弦？", en:"Which chord is it?"},
-    quizRight:{zh:"答对了 ✓", en:"Correct ✓"},
-    quizWrong:{zh:"是 {c}。点其他选项可以对比着听。", en:"It was {c}. Tap other answers to compare."},
-    qScore:{zh:"答对", en:"Correct"}, qStreak:{zh:"连对", en:"Streak"}, qBest:{zh:"最佳连对", en:"Best streak"},
-    arp:{zh:"一个音一个音地听", en:"Play note by note"}, nextQ:{zh:"下一题", en:"Next"},
-    quizTip1:{zh:"大三和弦（Major，比如 C、F、G）听起来明亮；小三和弦（Minor，比如 Am、Dm、Em）偏暗、忧伤；七和弦（7th，比如 G7、C7）像话没说完。",
+    level:{zh:"难度", tw:"難度", en:"Level"},
+    lvl_l1:{zh:"入门 · C F G Am", tw:"入門 · C F G Am", en:"Starter · C F G Am"}, lvl_l2:{zh:"大三 vs 小三", tw:"大三 vs 小三", en:"Major vs minor"},
+    lvl_l3:{zh:"加七和弦", tw:"加七和弦", en:"Add 7th chords"}, lvl_l4:{zh:"全部", tw:"全部", en:"All chords"},
+    listenBtn:{zh:"▶ 听", tw:"▶ 聽", en:"▶ Listen"},
+    quizIdle:{zh:"点橙色按钮听一个和弦，然后选出它", tw:"點橙色按鈕聽一個和弦，然後選出它", en:"Tap the orange button to hear a chord, then pick it"},
+    quizAsk:{zh:"是哪个和弦？", tw:"是哪個和弦？", en:"Which chord is it?"},
+    quizRight:{zh:"答对了 ✓", tw:"答對了 ✓", en:"Correct ✓"},
+    quizWrong:{zh:"是 {c}。点其他选项可以对比着听。", tw:"是 {c}。點其他選項可以對比著聽。", en:"It was {c}. Tap other answers to compare."},
+    qScore:{zh:"答对", tw:"答對", en:"Correct"}, qStreak:{zh:"连对", tw:"連對", en:"Streak"}, qBest:{zh:"最佳连对", tw:"最佳連對", en:"Best streak"},
+    arp:{zh:"一个音一个音地听", tw:"一個音一個音地聽", en:"Play note by note"}, nextQ:{zh:"下一题", tw:"下一題", en:"Next"},
+    quizTip1:{zh:"大三和弦（Major，比如 C、F、G）听起来明亮；小三和弦（Minor，比如 Am、Dm、Em）偏暗、忧伤；七和弦（7th，比如 G7、C7）像话没说完。", tw:"大三和弦（Major，比如 C、F、G）聽起來明亮；小三和弦（Minor，比如 Am、Dm、Em）偏暗、憂傷；七和弦（7th，比如 G7、C7）像話沒說完。",
               en:"Major chords (C, F, G) sound bright; minor chords (Am, Dm, Em) sound darker; 7th chords (G7, C7) sound unfinished."},
-    quizTip2:{zh:"答错后可以点其他选项对比着听。还分不清大小三和弦的话，先去“和弦”页的入门小课听几遍对比。",
+    quizTip2:{zh:"答错后可以点其他选项对比着听。还分不清大小三和弦的话，先去“和弦”页的入门小课听几遍对比。", tw:"答錯後可以點其他選項對比著聽。還分不清大小三和弦的話，先去「和弦」頁的入門小課聽幾遍對比。",
               en:"After a wrong answer, tap other options to compare. If major and minor still sound alike, replay the comparisons in the Chords tab lesson."}
   };
-  let lang = store.get("lang","zh"); if(lang!=="zh"&&lang!=="en") lang="zh";
-  const t = (k, v) => { let s=(TX[k]&&TX[k][lang])||k; if(v) for(const x in v) s=s.split("{"+x+"}").join(v[x]); return s; };
+  let lang = store.get("lang","zh"); if(!["zh","tw","en"].includes(lang)) lang="zh";
+  const t = (k, v) => { let s=(TX[k]&&(TX[k][lang]||(lang==="tw"&&TX[k].zh)))||k; if(v) for(const x in v) s=s.split("{"+x+"}").join(v[x]); return s; };
 
   const NAMES = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
   const PC_LABEL = ["C","C♯","D","E♭","E","F","F♯","G","G♯","A","B♭","B"];
@@ -895,9 +900,9 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   //  Language
   // =====================================================================
   function applyLang(){
-    document.documentElement.lang = lang==="zh" ? "zh-CN" : "en";
-    document.title = lang==="zh" ? "尤克里里练习" : "Ukulele Practice";
-    $("lang-zh").setAttribute("aria-pressed", lang==="zh"); $("lang-en").setAttribute("aria-pressed", lang==="en");
+    document.documentElement.lang = {zh:"zh-CN", tw:"zh-TW", en:"en"}[lang];
+    document.title = t("appTitle");
+    document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.lang===lang));
     document.querySelectorAll("[data-t]").forEach(el=>el.textContent=t(el.dataset.t));
     renderTuner(); renderLibrary(); renderPracticeControls(); renderLevels();
     if(!micOn && !$("status").textContent.trim() || $("status").dataset.idle!=="0") { setStatus(t("tuneIdle")); $("status").dataset.idle="1"; }
